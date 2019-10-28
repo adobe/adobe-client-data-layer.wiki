@@ -43,9 +43,9 @@ After that point, it is possible to interact with the Data Layer by always using
 dataLayer.push({ data: { test: "Hello World" } });
 ```
 
-Finally, to load the Data Layer script, which will do the actual processing of what has been added to the `dataLayer` array, the `datalayer.js` script must be loaded. It is recommended to use the following script tag in the page head, which will make sure that it is being loaded and executed as soon as possible, while not blocking the page rendering during it is being loaded:
+Finally, to load the Data Layer script, which will do the actual processing of what has been added to the `dataLayer` array, the `adobe-client-data-layer.min.js` script must be loaded. It is recommended to use the following script tag in the page head, which will make sure that it is being loaded and executed as soon as possible, while not blocking the page rendering during it is being loaded:
 ```html
-<script src="datalayer.js" async defer></script>
+<script src="adobe-client-data-layer.min.js" async defer></script>
 ```
 
 Putting it all together:
@@ -59,7 +59,7 @@ Putting it all together:
             dataLayer = [];
             dataLayer.push({ data: { test1: "Hello World" } });
         </script>
-        <script src="js/datalayer.js" async defer></script>
+        <script src="js/adobe-client-data-layer.min.js" async defer></script>
         <script src="js/myscripts.js" defer></script>
     </head>
     <body>
