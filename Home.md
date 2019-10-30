@@ -112,11 +112,11 @@ If an item does not have a valid type, an error is logged, and this item is remo
 Example: add an event to the Data Layer with `data` to add to the state:
 ```javascript
 dataLayer.push({
-  "event": "user loaded",
-  "data": {
-    "user": {
-      "userId": "1234ABCD",
-      "userName": "Joe Bloggs"
+  event: "user loaded",
+  data: {
+    user: {
+      userId: "1234ABCD",
+      userName: "Joe Bloggs"
     }
   }
 });
@@ -126,29 +126,29 @@ Example output for the `dataLayer` array:
 ```json
 [
   {
-    "data": {
-      "component": {
-        "image": {
-          "image1": {
-            "id": "/content/mysite/en/home/jcr:content/root/image1",
-            "title": "Ocean"
+    data: {
+      component: {
+        image: {
+          image1: {
+            id: "/content/mysite/en/home/jcr:content/root/image1",
+            title: "Ocean"
           }
         }
       }
     }
   },
   {
-    "event": "viewed",
-    "info": {
-      "id": "/content/mysite/en/home/jcr:content/root/image1"
+    event: "viewed",
+    info: {
+      id: "/content/mysite/en/home/jcr:content/root/image1"
     }
   },
   {
-    "event": "user loaded",
-    "data": {
-      "user": {
-        "userId": "1234ABCD",
-        "userName": "Joe Bloggs"
+    event: "user loaded",
+    data: {
+      user: {
+        userId: "1234ABCD",
+        userName: "Joe Bloggs"
       }
     }
   }
@@ -183,24 +183,24 @@ It is recommended to follow the structure defined by the [W3C CEDDL specificatio
 Example output for `dataLayer.getState()`:
 ```json
 {
-  "page": {
-    "pageInfo": {
-      "pageId": "1234ABCD"
+  page: {
+    pageInfo: {
+      pageId: "1234ABCD"
     }
   },
-  "user": {
-    "profile": {
-      "profileInfo": {
-        "profileId": "1234ABCD",
-        "userName": "Joe Bloggs"
+  user: {
+    profile: {
+      profileInfo: {
+        profileId: "1234ABCD",
+        userName: "Joe Bloggs"
       }
     }
   },
-  "component": {
-    "image": {
-      "image1": {
-        "id": "/content/mysite/en/home/jcr:content/root/image1",
-        "title": "Ocean"
+  component: {
+    image: {
+      image1: {
+        id: "/content/mysite/en/home/jcr:content/root/image1",
+        title: "Ocean"
       }
     }
   }
@@ -249,26 +249,26 @@ JSDoc:
 Example: store data into the Data Layer:
 ```javascript
 dataLayer.push({
-    "data": {
-        "component": {
-            "image": {
-                "image1": {
-                    "id": "/content/mysite/en/home/jcr:content/root/image1",
-                    "title": "Ocean"
-                }
-            }
+  data: {
+    component: {
+      image: {
+        image1: {
+          id: "/content/mysite/en/home/jcr:content/root/image1",
+          title: "Ocean"
         }
+      }
     }
+  }
 });
 ```
 
 Example: remove data from the Data Layer by using `undefined` as the object value:
 ```javascript
 dataLayer.push({
-  "data": {
-    "component": {
-      "image": {
-        "image1": undefined
+  data: {
+    component: {
+      image: {
+        image1: undefined
       }
     }
   }
@@ -295,15 +295,15 @@ JSDoc:
 Example: add an event to the Data Layer:
 ```javascript
 dataLayer.push({
-  "event": "page loaded"
+  event: "page loaded"
 });
 ```
 
 Example: add an event to the Data Layer with an `info` payload, that is passed along to registered event listeners:
 ```javascript
 dataLayer.push({
-  "event": "viewed",
-  "info": {
+  event: "viewed",
+  info: {
     "id": "/content/mysite/en/home/jcr:content/root/image1"
   }
 });
@@ -312,11 +312,11 @@ dataLayer.push({
 Example: add an event to the Data Layer with `data` to add to the state:
 ```javascript
 dataLayer.push({
-  "event": "user loaded",
-  "data": {
-    "user": {
-      "userId": "1234ABCD",
-      "userName": "Joe Bloggs"
+  event: "user loaded",
+  data: {
+    user: {
+      userId: "1234ABCD",
+      userName: "Joe Bloggs"
     }
   }
 });
@@ -326,7 +326,7 @@ dataLayer.push({
 
 An item of type `ListenerOnConfig` is an object that has the following keys:
 * `on`: name of the event to bind to
-* `selector` (optional): object key in the state to bind to
+* `path` (optional): object key in the state to bind to
 * `scope` (optional): scope of the listener. Possible values are:
     * `all`: the handler is triggered for all events (past and future)
     * `past`: the handler is triggered for past events
@@ -338,7 +338,7 @@ JSDoc:
 /**
  * @typedef  {Object} ListenerOnConfig
  * @property {String} on Name of the event to bind to.
- * @property {String} [selector] Object key in the state to bind to.
+ * @property {String} [path] Object key in the state to bind to.
  * @property {ListenerScope} [scope] Scope of the listener.
  * @property {Function} handler Handler to execute when the bound event is triggered.
  */
@@ -347,8 +347,8 @@ JSDoc:
 Example: register a listener on a `datalayer:change` event. Triggered for any state change in the Data Layer:
 ```javascript
 dataLayer.push({
-  "on": "datalayer:change",
-  "handler": function(event) { 
+  on: "datalayer:change",
+  handler: function(event) { 
       // the pushed data that caused a change
       console.log(event.data)
       // the data layer state
@@ -360,10 +360,10 @@ dataLayer.push({
 Example: register a listener on a `datalayer:change` event with selector and scope provided:
 ```javascript
 dataLayer.push({
-  "on": "datalayer:change",
-  "selector": "component.image",
-  "scope": "all",
-  "handler": function(event) {
+  on: "datalayer:change",
+  path: "component.image",
+  scope: "all",
+  handler: function(event) {
       // the pushed data that caused a change
       console.log(event.data)
       // the data layer state
@@ -375,8 +375,8 @@ dataLayer.push({
 Example: register a listener on a `datalayer:event` event. Triggered for all events pushed to the Data Layer:
 ```javascript
 dataLayer.push({
-  "on": "datalayer:event",
-  "handler": function(event) {
+  on: "datalayer:event",
+  handler: function(event) {
     // the event name
     console.log(event.name)
     // the event info payload
@@ -388,8 +388,8 @@ dataLayer.push({
 Example: register a listener on a custom `viewed` event:
 ```javascript
 dataLayer.push({
-  "on": "viewed",
-  "handler": function(event) {
+  on: "viewed",
+  handler: function(event) {
     // the event name
     console.log(event.name)
     // the event info payload
@@ -416,15 +416,15 @@ JSDoc:
 Example: unregister all listeners for the `datalayer:change` event:
 ```javascript
 dataLayer.push({
-  "off": "datalayer:change"
+  off: "datalayer:change"
 });
 ```
 
 Example: unregister a specific listener for the `datalayer:change` event:
 ```javascript
 dataLayer.push({
-  "off": "datalayer:change",
-  "handler": myHandlerFunction
+  off: "datalayer:change",
+  handler: myHandlerFunction
 });
 ```
 
