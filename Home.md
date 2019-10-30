@@ -357,7 +357,7 @@ dataLayer.push({
 });
 ```
 
-Example: register a listener on a `datalayer:change` event with selector and scope provided:
+Example: register a listener on a `datalayer:change` event with path and scope provided:
 ```javascript
 dataLayer.push({
   on: "datalayer:change",
