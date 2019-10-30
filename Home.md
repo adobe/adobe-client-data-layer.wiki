@@ -123,7 +123,7 @@ dataLayer.push({
 ```
 
 Example output for the `dataLayer` array:
-```json
+```javascript
 [
   {
     data: {
@@ -169,19 +169,19 @@ dataLayer.getState()
 
 There is no constraint on the structure of the Data Layer state: the application is responsible for its internal structure.
 It is recommended to follow the structure defined by the [W3C CEDDL specification](https://www.w3.org/2013/12/ceddl-201312.pdf) and if necessary to add its own custom categories:
-```json
+```javascript
 {
-  "page": {},
-  "user": {},
-  "product": [],
-  "cart": {},
-  "component": {},
-  "<custom>": {}
+  page: {},
+  user: {},
+  product: [],
+  cart: {},
+  component: {},
+  <custom>: {}
 }
 ```
 
 Example output for `dataLayer.getState()`:
-```json
+```javascript
 {
   page: {
     pageInfo: {
