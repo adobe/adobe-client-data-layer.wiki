@@ -5,15 +5,15 @@
 - [Architecture](#architecture)
 - [Setup](#setup)
 - [Methods](#methods)
-  * [`push()` Method](#-push----method)
+  * [`push()` Method](#push-method)
     + [Pushing a Data Object](#pushing-a-data-object)
     + [Pushing an Event Object](#pushing-an-event-object)
     + [Pushing an Object to Delete Data](#pushing-an-object-to-delete-data)
     + [Pushing an Object to Update an Existing Array](#pushing-an-object-to-update-an-existing-array)
     + [Pushing a Function](#pushing-a-function)
-  * [`getState()` Method](#-getstate----method)
-  * [`addEventListener()` Method](#-addeventlistener----method)
-  * [`removeEventListener()` Method](#-removeeventlistener----method)
+  * [`getState()` Method](#getstate-method)
+  * [`addEventListener()` Method](#addeventlistener-method)
+  * [`removeEventListener()` Method](#removeeventlistener-method)
 
 ## Introduction
 
