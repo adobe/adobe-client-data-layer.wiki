@@ -12,6 +12,9 @@
   * [`getState()`](#getstate)
   * [`addEventListener()`](#addeventlistener)
   * [`removeEventListener()`](#removeeventlistener)
+- [New Instance](#new-instance)
+  * [Separate Data Layer](#separate-data-layer)
+  * [Reset Data Layer](#reset-data-layer)
 
 **Important:**  
 This document describes the upcoming API that isn't implemented yet, but that Adobe is currently working on. To see the documentation of the implementation currently available on the `master` branch, please look at the [previous version of this document](Home/2eb7e6a61a078f292d8e392231e05bb7c740165b).
@@ -498,6 +501,32 @@ Example to unregister a specific listener for the `click` event:
 ```javascript
 window.adobeDataLayer.push(function(dl) {
     dl.addEventListener("click", myHandlerFunction);
+});
+```
+
+***
+
+## New Instance
+
+The data layer automatically creates an instance of itself on the `window.adobeDataLayer` variable, but in some cases, it might be useful to create a new instance of the data layer.
+
+### Separate Data Layer
+
+To create another data layer container, for example to guarantee that the data is separated and tracked separately, one can instanciate another data layer instance on any variable:
+
+```javascript
+window.adobeDataLayer.push(function(dl) {
+    var myOtherDataLayer = new AdobeDataLayer();
+});
+```
+
+### Reset Data Layer
+
+In a web application like a single page application (SPA), it might be desired to reset the data layer each time the visitor gets routed to a different URL that is handled by the application. This allows the new URL to reaload the data layer as if it were a different page load, and to avoid that the data layer grows indefinitely.
+
+```javascript
+window.addEventListener("popstate", function (event) {
+    window.adobeDataLayer = new AdobeDataLayer();
 });
 ```
 
