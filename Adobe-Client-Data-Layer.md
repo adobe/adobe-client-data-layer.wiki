@@ -113,6 +113,7 @@ It is also possible to use all other methods of the native JavaScript `Array` ob
 It is important to note that when the data layer is loaded asynchronously, only the `push()` method can be relied on to exist. For this reason, the API methods that are specific to the data layer, like `getState()`, `addEventListener()` and `removeEventListener()` should only be accessed through a callback that ensures the data layer has properly initialized:
 
 ```javascript
+window.adobeDataLayer = window.adobeDataLayer || [];
 window.adobeDataLayer.push(function(dl) {
     dl.getState();
     dl.addEventListener("click", function(event) {
@@ -150,6 +151,7 @@ Note that once processed by the data layer, only the `Object` items will be left
 Data is added to the data layer by pushing JavaScript `Object` items to the data layer. This can be done in one big push, or in multiple small ones (keep in mind that the data format used in the examples is purely illustrative at this stage):
 
 ```javascript
+window.adobeDataLayer = window.adobeDataLayer || [];
 window.adobeDataLayer.push({
     "page": {
         "title": "Getting Started"
@@ -157,6 +159,7 @@ window.adobeDataLayer.push({
 });
 ```
 ```javascript
+window.adobeDataLayer = window.adobeDataLayer || [];
 window.adobeDataLayer.push({
     "component": {
         "hero-1": {
@@ -167,6 +170,7 @@ window.adobeDataLayer.push({
 });
 ```
 ```javascript
+window.adobeDataLayer = window.adobeDataLayer || [];
 window.adobeDataLayer.push({
     "component": {
         "accordion-1": {
@@ -195,11 +199,13 @@ The multiple pushed items can later be retrieved as one big merged data object w
 Events are also triggered by pushing JavaScript `Object` items to the data layer, but event objects have a specific `event` key that will trigger the corresponding event when registered. Events can also provide additional information, or append other data to the data layer (keep in mind that the data format used in the examples is purely illustrative at this stage):
 
 ```javascript
+window.adobeDataLayer = window.adobeDataLayer || [];
 window.adobeDataLayer.push({
     "event": "page loaded"
 });
 ```
 ```javascript
+window.adobeDataLayer = window.adobeDataLayer || [];
 window.adobeDataLayer.push({
     "event": "lazy loaded",
     "eventInfo": {
@@ -213,6 +219,7 @@ window.adobeDataLayer.push({
 });
 ```
 ```javascript
+window.adobeDataLayer = window.adobeDataLayer || [];
 window.adobeDataLayer.push({
     "event": "show",
     "eventInfo": {
@@ -229,6 +236,7 @@ window.adobeDataLayer.push({
 });
 ```
 ```javascript
+window.adobeDataLayer = window.adobeDataLayer || [];
 window.adobeDataLayer.push({
     "event": "click",
     "eventInfo": {
@@ -244,6 +252,7 @@ Deleting a data layer entry can be done by pushing a `null` or `undefined` value
 Example to delete the previously added `"component.map-1"` entry:
 
 ```javascript
+window.adobeDataLayer = window.adobeDataLayer || [];
 window.adobeDataLayer.push({
     "component": {
         "map-1": null
@@ -258,6 +267,7 @@ One important detail to clarify is what happens when pushing data to an already 
 In the example of the `"component.accordion-1.showItems"` property that is an array that contains two items. If we want to modify it to only contain the second item, one could push the following into the data layer:
 
 ```javascript
+window.adobeDataLayer = window.adobeDataLayer || [];
 window.adobeDataLayer.push({
     "component": {
         "accordion-1": {
@@ -274,6 +284,7 @@ window.adobeDataLayer.push({
 A JavaScript ` Function` can also be pushed to the data layer, and the data layer calls them immediately, or as soon as it has initialized. This allows to code defensively when not knowing if the data layer has finished loading or not, typically when loading it asynchronously or as a deferred script.
 
 ```javascript
+window.adobeDataLayer = window.adobeDataLayer || [];
 window.adobeDataLayer.push(function(dl) {
     dl.getState();
     dl.addEventListener("click", function(event) {
@@ -304,6 +315,7 @@ adobeDataLayer.getState(reference)
 When calling the `getState()` method without any parameter, it returns the entire merged state of all pushed data:
 
 ```javascript
+window.adobeDataLayer = window.adobeDataLayer || [];
 window.adobeDataLayer.push(function(dl) {
     var state = dl.getState();
     console.log(state);
@@ -340,6 +352,7 @@ Considering the previous examples of this documentation, the above code would th
 Optionally, a string can be passed to the `getState()` method to retrieve specific data. This string supports the dot notation to specify an object path:
 
 ```javascript
+window.adobeDataLayer = window.adobeDataLayer || [];
 window.adobeDataLayer.push(function(dl) {
     var state = dl.getState("component.hero-1");
     console.log(state);
@@ -374,6 +387,7 @@ adobeDataLayer.addEventListener(type, listener, options);
 Example to define a callback function that is called for the specified `"click"` event:
 
 ```javascript
+window.adobeDataLayer = window.adobeDataLayer || [];
 window.adobeDataLayer.push(function(dl) {
     dl.addEventListener("click", function(event) {
         console.log(event);
@@ -401,6 +415,7 @@ The last `options` parameter allows specifying a `path` reference to filter so t
 Example to get all data changes for a specific object of the data layer, thanks to the path option. This string supports the dot notation to specify an object path:
 
 ```javascript
+window.adobeDataLayer = window.adobeDataLayer || [];
 window.adobeDataLayer.push(function(dl) {
     dl.addEventListener("adobeDataLayer:change", function(event) {
         console.log(event);
@@ -451,6 +466,7 @@ Listening to data changes for a specific object would also return entries where 
 Example, deleting the accordion entirely:
 
 ```javascript
+window.adobeDataLayer = window.adobeDataLayer || [];
 window.adobeDataLayer.push({
     "component": {
         "accordion-1": null,
@@ -492,6 +508,7 @@ adobeDataLayer.removeEventListener(type, listener);
 
 Example to unregister all listeners for the `adobeDataLayer:change` event:
 ```javascript
+window.adobeDataLayer = window.adobeDataLayer || [];
 window.adobeDataLayer.push(function(dl) {
     dl.addEventListener("adobeDataLayer:change");
 });
@@ -499,6 +516,7 @@ window.adobeDataLayer.push(function(dl) {
 
 Example to unregister a specific listener for the `click` event:
 ```javascript
+window.adobeDataLayer = window.adobeDataLayer || [];
 window.adobeDataLayer.push(function(dl) {
     dl.addEventListener("click", myHandlerFunction);
 });
@@ -515,6 +533,7 @@ The data layer automatically creates an instance of itself on the `window.adobeD
 To create another data layer container, for example to guarantee that the data is separated and tracked separately, one can instanciate another data layer instance on any variable:
 
 ```javascript
+window.adobeDataLayer = window.adobeDataLayer || [];
 window.adobeDataLayer.push(function(dl) {
     var myOtherDataLayer = new AdobeDataLayer();
 });
@@ -525,6 +544,7 @@ window.adobeDataLayer.push(function(dl) {
 In a web application like a single page application (SPA), it might be desired to reset the data layer each time the visitor gets routed to a different URL that is handled by the application. This allows the new URL to reaload the data layer as if it were a different page load, and to avoid that the data layer grows indefinitely.
 
 ```javascript
+window.adobeDataLayer = window.adobeDataLayer || [];
 window.addEventListener("popstate", function (event) {
     window.adobeDataLayer = new AdobeDataLayer();
     // Register again your event listeners here.
