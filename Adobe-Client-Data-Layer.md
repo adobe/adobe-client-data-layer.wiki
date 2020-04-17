@@ -526,7 +526,7 @@ window.adobeDataLayer.push(function(dl) {
 
 ## New Instance
 
-The data layer automatically creates an instance of itself on the `window.adobeDataLayer` variable, but in some cases, it might be useful to create a new instance of the data layer.
+The data layer automatically creates an instance of itself on the `window.adobeDataLayer` variable, but in some cases, it might be useful to create another new instance of the data layer.
 
 ### Separate Data Layer
 
