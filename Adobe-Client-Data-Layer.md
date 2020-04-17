@@ -1,5 +1,3 @@
-**Note:** This specification documents the upcoming API that isn't implemented yet, but that Adobe is currently working on. To see the documentation of the implementation currently available on the `master` branch, please look at the [previous version of this document](Home/2eb7e6a61a078f292d8e392231e05bb7c740165b).
-
 - [Introduction](#introduction)
 - [Description](#description)
 - [Architecture](#architecture)
@@ -14,6 +12,9 @@
   * [`getState()` Method](#getstate-method)
   * [`addEventListener()` Method](#addeventlistener-method)
   * [`removeEventListener()` Method](#removeeventlistener-method)
+
+**Note:**  
+This document describes the upcoming API that isn't implemented yet, but that Adobe is currently working on. To see the documentation of the implementation currently available on the `master` branch, please look at the [previous version of this document](Home/2eb7e6a61a078f292d8e392231e05bb7c740165b).
 
 # Introduction
 
