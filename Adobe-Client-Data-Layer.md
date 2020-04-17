@@ -527,6 +527,7 @@ In a web application like a single page application (SPA), it might be desired t
 ```javascript
 window.addEventListener("popstate", function (event) {
     window.adobeDataLayer = new AdobeDataLayer();
+    // Register again your event listeners here.
 });
 ```
 
