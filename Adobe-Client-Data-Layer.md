@@ -3,20 +3,22 @@
 - [Architecture](#architecture)
 - [Setup](#setup)
 - [Methods](#methods)
-  * [`push()` Method](#push-method)
+  * [`push()`](#push)
     + [Pushing a Data Object](#pushing-a-data-object)
     + [Pushing an Event Object](#pushing-an-event-object)
     + [Pushing an Object to Delete Data](#pushing-an-object-to-delete-data)
     + [Pushing an Object to Update an Existing Array](#pushing-an-object-to-update-an-existing-array)
     + [Pushing a Function](#pushing-a-function)
-  * [`getState()` Method](#getstate-method)
-  * [`addEventListener()` Method](#addeventlistener-method)
-  * [`removeEventListener()` Method](#removeeventlistener-method)
+  * [`getState()`](#getstate)
+  * [`addEventListener()`](#addeventlistener)
+  * [`removeEventListener()`](#removeeventlistener)
 
-**Note:**  
+**Important:**  
 This document describes the upcoming API that isn't implemented yet, but that Adobe is currently working on. To see the documentation of the implementation currently available on the `master` branch, please look at the [previous version of this document](Home/2eb7e6a61a078f292d8e392231e05bb7c740165b).
 
-# Introduction
+***
+
+## Introduction
 
 The Adobe Client Data Layer reduces the effort to instrument websites by providing a standardized method to expose and access any kind of data for any script. It consists of a JavaScript client-side event-driven data store that can be used on web pages:
 * to collect data about what the visitors experience on the web page;
@@ -24,7 +26,9 @@ The Adobe Client Data Layer reduces the effort to instrument websites by providi
 
 This document focuses on the data layer object API, and not on the data format used to persist the data within the data layer. The data layer imposes no specific data format, but Adobe recommends to use [XDM](https://github.com/adobe/xdm) to ease interoperability.
 
-# Description
+***
+
+## Description
 
 The Adobe Client Data Layer is a JavaScript store for data and events happening on a page within the scope of a request. It provides an API to:
 * Register data that is to be merged into the data layer state.
@@ -33,7 +37,9 @@ The Adobe Client Data Layer is a JavaScript store for data and events happening 
 * Register listeners that are called for specific events or data changes.
 * List the history of registered data and triggered events.
 
-# Architecture
+***
+
+## Architecture
 
 The registration and triggering of events are done by appending the corresponding instructions to a plain JavaScript Array that serves as a queue. This offers multiple benefits:
 * The page and other scripts can start to register data, to trigger events, and to register callbacks by adding them to the array, even before the data layer script itself has been loaded. This allows to load the data layer script asynchronously or deferred, ensuring that it won't affect the page load speed significantly.
@@ -43,7 +49,9 @@ Once the data layer script has loaded, it will start with processing each entry 
 
 Technically, the data layer script decorates the data layer's plain JavaScipt Array object with its own API methods, and it will wrap the `push()` method of the data layer array, so that it can immediately process the appended items.
 
-# Setup
+***
+
+## Setup
 
 To start interacting with the data layer immediately, even before its script has been loaded, it is required to declare the `adobeDataLayer` array:
 ```javascript
@@ -87,13 +95,15 @@ window.adobeDataLayer = window.adobeDataLayer || [];
 window.adobeDataLayer.push({ "test2": "Hi Again" });
 ```
 
-# Methods
+***
+
+## Methods
 
 The following methods are available on the data layer object:
-* [`push()`](#push-method): Adds items to the data layer.
-* [`getState()`](#getstate-method): Returns the merged state of all pushed data.
-* [`addEventListener()](#addeventlistener-method)`: Sets up a function that will be called whenever the specified event is triggered.
-* [`removeEventListener()`](#removeeventlistener-method): Removes an event listener previously registered with `addEventListener()`.
+* [`push()`](#push): Adds items to the data layer.
+* [`getState()`](#getstate): Returns the merged state of all pushed data.
+* [`addEventListener()`](#addeventlistener): Sets up a function that will be called whenever the specified event is triggered.
+* [`removeEventListener()`](#removeeventlistener): Removes an event listener previously registered with `addEventListener()`.
 
 It is also possible to use all other methods of the native JavaScript `Array` object. However, no other method than `push()` must be used to modifiy the data layer array. Once initialized, the data layer will throw a JavaScript error when calling any of the following methods: `copyWithin()`, `fill()`, `pop()`, `reverse()`, `shift()`, `sort()`, `splice()`, or `unshift()`.
 
@@ -108,7 +118,9 @@ window.adobeDataLayer.push(function(dl) {
 });
 ```
 
-## `push()` Method
+***
+
+### `push()`
 
 JSDoc:
 ```javascript
@@ -124,13 +136,13 @@ adobeDataLayer.push(var_args)
 The data layer `push()` method is the only API method that can be used before the data layer script finished loading. For this reason, it is the central method to interact with the data layer. This method is the standard JavaScript [`Array.prototype.push()`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/push) method, but when loaded, the data layer will then augment it so that it can process everything that gets pushed to the array without delay.
 
 Two kinds of JavaScript objects can be passed to the `push()` method:
-* **`Object`**: They allow pass data or events that are to be added to the data layer.
-* **`Function`**: They allow to pass callbacks that the data layer calls immediately, or as soon as it has initialized. When processed, the data layer will remove these items from the queue.
+* `Object`: They allow pass data or events that are to be added to the data layer.
+* `Function`: They allow to pass callbacks that the data layer calls immediately, or as soon as it has initialized. When processed, the data layer will remove these items from the queue.
 * Any other object type will throw a JavaScript error once the data layer processes them, and will be removed from the array queue.
 
 Note that once processed by the data layer, only the `Object` items will be left in the `adobeDataLayer` array to easily replay what happened. All other kinds of items will be removed to keep the queue clean and lean.
 
-### Pushing a Data Object
+#### Pushing a Data Object
 
 Data is added to the data layer by pushing JavaScript `Object` items to the data layer. This can be done in one big push, or in multiple small ones (keep in mind that the data format used in the examples is purely illustrative at this stage):
 
@@ -172,10 +184,10 @@ window.adobeDataLayer.push({
 });
 ```
 
-The multiple pushed items can later be retrieved as one big merged data object with `getState()`.
+The multiple pushed items can later be retrieved as one big merged data object with [`getState()`](#getstate).
 
 
-### Pushing an Event Object
+#### Pushing an Event Object
 
 Events are also triggered by pushing JavaScript `Object` items to the data layer, but event objects have a specific `event` key that will trigger the corresponding event when registered. Events can also provide additional information, or append other data to the data layer (keep in mind that the data format used in the examples is purely illustrative at this stage):
 
@@ -222,7 +234,7 @@ window.adobeDataLayer.push({
 });
 ```
 
-### Pushing an Object to Delete Data
+#### Pushing an Object to Delete Data
 
 Deleting a data layer entry can be done by pushing a `null` or `undefined` value to that key of the data layer.
 
@@ -236,7 +248,7 @@ window.adobeDataLayer.push({
 });
 ```
 
-### Pushing an Object to Update an Existing Array
+#### Pushing an Object to Update an Existing Array
 
 One important detail to clarify is what happens when pushing data to an already existing array: it will not append the data to the inner array, but replace the array with the new data.
 
@@ -254,7 +266,7 @@ window.adobeDataLayer.push({
 });
 ```
 
-### Pushing a Function
+#### Pushing a Function
 
 A JavaScript ` Function` can also be pushed to the data layer, and the data layer calls them immediately, or as soon as it has initialized. This allows to code defensively when not knowing if the data layer has finished loading or not, typically when loading it asynchronously or as a deferred script.
 
@@ -271,7 +283,9 @@ This is the recommended way to access the API methods that are specific to the d
 
 Once processed, the data layer will remove all `Function` items from the array to keep the queue clean and lean.
 
-## `getState()` Method
+***
+
+### `getState()`
 
 JSDoc:
 ```javascript
@@ -338,7 +352,9 @@ Which would then log:
 }
 ```
 
-## `addEventListener()` Method
+***
+
+### `addEventListener()`
 
 JSDoc:
 ```javascript
@@ -453,9 +469,12 @@ This would also case the previously registered event to be called and to log thi
 }
 ```
 
-[Todo] To be defined if the callback also gets triggered when a parent object gets deleted.
+**Todo:**
+Define if the callback also gets triggered when a parent object gets deleted.
 
-## `removeEventListener()` Method
+***
+
+### `removeEventListener()`
 
 JSDoc:
 ```javascript
@@ -481,3 +500,5 @@ window.adobeDataLayer.push(function(dl) {
     dl.addEventListener("click", myHandlerFunction);
 });
 ```
+
+***
