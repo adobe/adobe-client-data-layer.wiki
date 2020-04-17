@@ -17,7 +17,7 @@
 
 ## Introduction
 
-The aim of the Adobe Client Data Layer is to reduce the effort to instrument websites by providing a standardized method to expose and access any kind of data for any script. It consists in a JavaScript client-side event-driven data store that can be used on web pages:
+The Adobe Client Data Layer reduces the effort to instrument websites by providing a standardized method to expose and access any kind of data for any script. It consists of a JavaScript client-side event-driven data store that can be used on web pages:
 * to collect data about what the visitors experience on the web page;
 * to communicate this data to digital analytics and reporting servers.
 
@@ -26,17 +26,17 @@ This document focuses on the data layer object API, and not on the data format u
 ## Description
 
 The Adobe Client Data Layer is a JavaScript store for data and events happening on a page within the scope of a request. It provides an API to:
-* register data that is to be merged into the data layer state;
-* trigger events that relate to the data stored in the data layer;
-* get the current data layer state of all merged data;
-* register listeners that are called for specific events or data changes;
-* list the history of registered data and triggered events.
+* Register data that is to be merged into the data layer state.
+* Trigger events that relate to the data stored in the data layer.
+* Get the current data layer state of all merged data.
+* Register listeners that are called for specific events or data changes.
+* List the history of registered data and triggered events.
 
 ## Architecture
 
-The registration and triggering of events is done by appending the corresponding instructuons to a plain JavaScript Array that serves as a queue. This offers multiple benefits:
-* The page and other scripts can start to register data, to trigger events and to register callbacks by adding them to the array, even before the data layer script itself has been loaded. This allows to load the data layer script asynchronously or deferred, ensuring that it won't affect the page load speed significantly.
-* The data layer array serves as a first-in first-out queue that avoids racing conditions between scripts, and offers at all time the full history of what happened. This allows to easily replay and debug what happened.
+The registration and triggering of events are done by appending the corresponding instructions to a plain JavaScript Array that serves as a queue. This offers multiple benefits:
+* The page and other scripts can start to register data, to trigger events, and to register callbacks by adding them to the array, even before the data layer script itself has been loaded. This allows to load the data layer script asynchronously or deferred, ensuring that it won't affect the page load speed significantly.
+* The data layer array serves as a first-in-first-out queue that avoids racing conditions between scripts and offers at all times the full history of what happened. This allows to easily replay and debug what happened.
 
 Once the data layer script has loaded, it will start with processing each entry in the order that has been added to the array. After that point, the array queue continues to be used to interact with the data layer, but everything that gets added to it will be executed without delay by the data layer.
 
@@ -54,7 +54,7 @@ After that point, it is possible to interact with the data layer by always using
 window.adobeDataLayer.push({ "test": "Hello World" });
 ```
 
-To load the data layer script, which will do the processing of what has been added to the `adobeDataLayer` array, the Adobe Client Data Layer script must be loaded. This can be done in many ways, including loading it from Adobe Launch, or embedding it in a file with other scripts. One recommended way to do it, that has a minimal impact on page load spead, and yet executes the script as quickly as possible, is to use the `defer` and `async` attributes (`defer` takes precedence, but some older browsers only support `async`):
+To load the data layer script, which will do the processing of what has been added to the `adobeDataLayer` array, the Adobe Client Data Layer script must be loaded. This can be done in many ways, including loading it from Adobe Launch or embedding it in a file with other scripts. One recommended way to do it, that has a minimal impact on page load speed, and yet executes the script as quickly as possible, is to use the `defer` and `async` attributes (`defer` takes precedence, but some older browsers only support `async`):
 ```html
 <script src="adobe-client-data-layer.min.js" defer async></script>
 ```
@@ -89,10 +89,10 @@ window.adobeDataLayer.push({ "test2": "Hi Again" });
 ## Methods
 
 The following methods are available on the data layer object:
-* `push()`: Adds items to the data layer.
-* `getState()`: Returns the merged state of all pushed data.
-* `addEventListener()`: Sets up a function that will be called whenever the specified event is triggered.
-* `removeEventListener()`: Removes an event listener previously registered with `addEventListener()`.
+* [`push()`](#push-method): Adds items to the data layer.
+* [`getState()`](#getstate-method): Returns the merged state of all pushed data.
+* [`addEventListener()](#addeventlistener-method)`: Sets up a function that will be called whenever the specified event is triggered.
+* [`removeEventListener()`](#removeeventlistener-method): Removes an event listener previously registered with `addEventListener()`.
 
 It is also possible to use all other methods of the native JavaScript `Array` object. However, no other method than `push()` must be used to modifiy the data layer array. Once initialized, the data layer will throw a JavaScript error when calling any of the following methods: `copyWithin()`, `fill()`, `pop()`, `reverse()`, `shift()`, `sort()`, `splice()`, or `unshift()`.
 
@@ -122,12 +122,12 @@ adobeDataLayer.push(var_args)
 
 The data layer `push()` method is the only API method that can be used before the data layer script finished loading. For this reason, it is the central method to interact with the data layer. This method is the standard JavaScript [`Array.prototype.push()`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/push) method, but when loaded, the data layer will then augment it so that it can process everything that gets pushed to the array without delay.
 
-Two kind of JavaScript objects can be passed to the `push()` method:
+Two kinds of JavaScript objects can be passed to the `push()` method:
 * **`Object`**: They allow pass data or events that are to be added to the data layer.
 * **`Function`**: They allow to pass callbacks that the data layer calls immediately, or as soon as it has initialized. When processed, the data layer will remove these items from the queue.
 * Any other object type will throw a JavaScript error once the data layer processes them, and will be removed from the array queue.
 
-Note that once processed by the data layer, only the `Object` items will be left in the `adobeDataLayer` array to easily replay what happened. All other kind of items will be removed to keep the queue clean and lean.
+Note that once processed by the data layer, only the `Object` items will be left in the `adobeDataLayer` array to easily replay what happened. All other kinds of items will be removed to keep the queue clean and lean.
 
 #### Pushing a Data Object
 
@@ -255,7 +255,7 @@ window.adobeDataLayer.push({
 
 #### Pushing a Function
 
-Function can also be pushed to the data layer, and the data layer calls them immediately, or as soon as it has initialized. This allows to code defensively when not knowing if the data layer has finished loading or not, typically when loading it asynchronously or as a deferred script.
+A JavaScript ` Function` can also be pushed to the data layer, and the data layer calls them immediately, or as soon as it has initialized. This allows to code defensively when not knowing if the data layer has finished loading or not, typically when loading it asynchronously or as a deferred script.
 
 ```javascript
 window.adobeDataLayer.push(function(dl) {
@@ -376,7 +376,7 @@ Additionally, the data layer provides a few special events:
 * `adobeDataLayer:event`: Triggered for all events pushed to the data layer.
 * `adobeDataLayer:change`: Triggered for all data changes made, including events.
 
-The last `options` parameter allows to specify a `path` reference to filter, so that only events that contain this path get notified. In the future, more options might be added.
+The last `options` parameter allows specifying a `path` reference to filter so that only events that contain this path get notified. In the future, more options might be added.
 
 Example to get all data changes for a specific object of the data layer, thanks to the path option. This string supports the dot notation to specify an object path:
 
