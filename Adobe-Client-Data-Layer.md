@@ -283,6 +283,8 @@ window.adobeDataLayer.push({
 
 A JavaScript ` Function` can also be pushed to the data layer, and the data layer calls them immediately, or as soon as it has initialized. This allows to code defensively when not knowing if the data layer has finished loading or not, typically when loading it asynchronously or as a deferred script.
 
+For convenience, the callback function gets a reference to the data layer as parameter that can then be used within the callback to easily access the data layer.
+
 ```javascript
 window.adobeDataLayer = window.adobeDataLayer || [];
 window.adobeDataLayer.push(function(dl) {
