@@ -546,7 +546,6 @@ window.adobeDataLayer.push(function(dl) {
 In a web application like a single page application (SPA), it might be desired to reset the data layer each time the visitor gets routed to a different URL that is handled by the application. This allows the new URL to reaload the data layer as if it were a different page load, and to avoid that the data layer grows indefinitely.
 
 ```javascript
-window.adobeDataLayer = window.adobeDataLayer || [];
 window.addEventListener("popstate", function (event) {
     window.adobeDataLayer = new AdobeDataLayer();
     // Register again your event listeners here.
