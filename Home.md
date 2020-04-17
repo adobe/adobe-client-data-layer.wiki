@@ -1,5 +1,20 @@
 # Adobe Client Data Layer
 
+- [Introduction](#introduction)
+- [Description](#description)
+- [Architecture](#architecture)
+- [Setup](#setup)
+- [Methods](#methods)
+  * [`push()` Method](#-push----method)
+    + [Pushing a Data Object](#pushing-a-data-object)
+    + [Pushing an Event Object](#pushing-an-event-object)
+    + [Pushing an Object to Delete Data](#pushing-an-object-to-delete-data)
+    + [Pushing an Object to Update an Existing Array](#pushing-an-object-to-update-an-existing-array)
+    + [Pushing a Function](#pushing-a-function)
+  * [`getState()` Method](#-getstate----method)
+  * [`addEventListener()` Method](#-addeventlistener----method)
+  * [`removeEventListener()` Method](#-removeeventlistener----method)
+
 ## Introduction
 
 The aim of the Adobe Client Data Layer is to reduce the effort to instrument websites by providing a standardized method to expose and access any kind of data for any script. It consists in a JavaScript client-side event-driven data store that can be used on web pages:
