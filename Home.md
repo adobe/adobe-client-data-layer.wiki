@@ -514,7 +514,7 @@ Example to unregister all listeners for the `adobeDataLayer:change` event:
 ```javascript
 window.adobeDataLayer = window.adobeDataLayer || [];
 window.adobeDataLayer.push(function(dl) {
-    dl.addEventListener("adobeDataLayer:change");
+    dl.removeEventListener("adobeDataLayer:change");
 });
 ```
 
@@ -522,7 +522,7 @@ Example to unregister a specific listener for the `click` event:
 ```javascript
 window.adobeDataLayer = window.adobeDataLayer || [];
 window.adobeDataLayer.push(function(dl) {
-    dl.addEventListener("click", myHandlerFunction);
+    dl.removeEventListener("click", myHandlerFunction);
 });
 ```
 
