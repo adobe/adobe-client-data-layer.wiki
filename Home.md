@@ -411,8 +411,9 @@ One particularity about data layer event listeners is that they also get called 
 ```
 
 Additionally, the data layer provides a few special events:
-* `adobeDataLayer:event`: Triggered for all events pushed to the data layer.
-* `adobeDataLayer:change`: Triggered for all data changes made, including events.
+* `adobeDataLayer:change`: Triggered when data is pushed to the data layer.
+* `adobeDataLayer:event`: Triggered when an event is pushed to the data layer.
+* `adobeDataLayer:ready`: Triggered when the data layer has initialized.
 
 The last `options` parameter allows specifying a `path` reference to filter so that only events that contain this path get notified. In the future, more options might be added.
 
