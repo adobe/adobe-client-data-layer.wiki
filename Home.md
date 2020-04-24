@@ -246,7 +246,7 @@ window.adobeDataLayer.push({
     }
 });
 ```
-Note: `event` and `eventInfo` are not persisted in the data layer state.
+Note: `event` and `eventInfo` are not persisted into the data layer state.
 
 #### Pushing an Object to Delete Data
 
