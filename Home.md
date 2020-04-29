@@ -264,9 +264,9 @@ window.adobeDataLayer.push({
 
 #### Pushing an Object to Update an Existing Array
 
-One important detail to clarify is what happens when pushing data to an already existing array: it will not append the data to the inner array, but replace the array with the new data.
+One important detail to clarify is what happens when pushing data to an already existing array: it will append the data to the inner array.
 
-In the example of the `component.accordion-1.showItems` property that is an array that contains two items. If we want to modify it to only contain the second item, one could push the following into the data layer:
+In the example of the `component.accordion-1.showItems` property that is an array that contains two items. If we want to modify it to contain the third item, one could push the following into the data layer:
 
 ```javascript
 window.adobeDataLayer = window.adobeDataLayer || [];
@@ -274,7 +274,7 @@ window.adobeDataLayer.push({
     "component": {
         "accordion-1": {
             "shownItems": [
-                "component.accordion-1-item-2"
+                "component.accordion-1-item-3"
             ]
         }
     }
