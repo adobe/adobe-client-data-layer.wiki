@@ -299,6 +299,14 @@ window.adobeDataLayer.push(function(dl) {
 
 This is the recommended way to access the API methods that are specific to the data layer, like `getState()`, `addEventListener()` and `removeEventListener()`.
 
+This feature can be used to rename the `adobeDataLayer` object. E.g. to rename it `myDataLayer`:
+```
+window.adobeDataLayer = window.adobeDataLayer || [];
+window.adobeDataLayer.push(function(dl) {
+    window.myDataLayer = dl;
+});
+```
+
 Once processed, the data layer will remove all `Function` items from the array to keep the queue clean and lean.
 
 ***
