@@ -345,10 +345,6 @@ Considering the previous examples of this documentation, the above code would th
         },
         "accordion-1-item-1": {…},
         "accordion-1-item-2": {…}
-    },
-    "event": "click",
-    "eventInfo": {
-        "reference": "component.hero-1"
     }
 }
 ```
