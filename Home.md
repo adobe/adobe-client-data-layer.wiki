@@ -379,7 +379,9 @@ JSDoc:
  * 
  * @param {String} type A case-sensitive string representing the event type to listen for.
  * @param {Function} listener A function that is called when the event of the specified type occurs.
- * @param {Object} [options] Optional characteristics of the event listener.
+ * @param {Object} [options] Optional characteristics of the event listener. Available options:
+ * - {String} path The path of the object to listen to.
+ * - {String} scope The listener scope. Possible values: 'past' (past events), 'future' (future events), 'all' (past and future events, default value).
  */
 adobeDataLayer.addEventListener(type, listener, options);
 ```
