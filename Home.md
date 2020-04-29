@@ -544,7 +544,7 @@ window.adobeDataLayer.push(function(dl) {
     var myOtherDataLayer = new AdobeDataLayer();
 });
 ```
-This feature is tracked at https://github.com/adobe/adobe-client-data-layer/issues/44.
+This feature is tracked at [#44](https://github.com/adobe/adobe-client-data-layer/issues/44).
 
 ### Reset Data Layer (not yet supported)
 
@@ -556,6 +556,6 @@ window.addEventListener("popstate", function (event) {
     // Register again your event listeners here.
 });
 ```
-This feature is tracked at https://github.com/adobe/adobe-client-data-layer/issues/45.
+This feature is tracked at [#45](https://github.com/adobe/adobe-client-data-layer/issues/45).
 
 ***
