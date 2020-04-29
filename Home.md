@@ -195,7 +195,7 @@ The multiple pushed items can later be retrieved as one big merged data object w
 
 #### Pushing an Event Object
 
-Events are also triggered by pushing JavaScript `Object` items to the data layer, but event objects have a specific `event` key that will trigger the corresponding event when registered. Events can also provide additional information, or append other data to the data layer (keep in mind that the data format used in the examples is purely illustrative at this stage):
+Events are also triggered by pushing JavaScript `Object` items to the data layer, but event objects have a specific `event` key that will trigger the corresponding event when registered. Events can also provide additional information though the `eventInfo` key which is optional, or append other data to the data layer (keep in mind that the data format used in the examples is purely illustrative at this stage):
 
 ```javascript
 window.adobeDataLayer = window.adobeDataLayer || [];
@@ -243,7 +243,9 @@ window.adobeDataLayer.push({
     }
 });
 ```
-Note: `event` and `eventInfo` are neither persisted in the data layer array nor in its state.
+Note: 
+* `event` and `eventInfo` can be retrieved as an argument of a registered event handler (see below).
+* `event` and `eventInfo` are neither persisted in the data layer array nor in its state.
 
 #### Pushing an Object to Delete Data
 
