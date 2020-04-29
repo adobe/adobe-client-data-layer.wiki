@@ -382,9 +382,9 @@ JSDoc:
  * @param {Object} [options] Optional characteristics of the event listener. Available options:
  *   - {String} path The path of the object to listen to.
  *   - {String} scope The listener scope. Possible values: 
- *      - 'past' (past events), 
- *      - 'future' (future events), 
- *      - 'all' (past and future events, default value).
+ *      - {String} past The listener is triggered for past events.
+ *      - {String} future The listener is triggered for future events.
+ *      - {String} all The listener is triggered for past and future events (default value).
  */
 adobeDataLayer.addEventListener(type, listener, options);
 ```
