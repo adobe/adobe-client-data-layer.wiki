@@ -530,11 +530,11 @@ window.adobeDataLayer.push(function(dl) {
 
 ***
 
-## New Instance
+## New Instance (not yet supported)
 
 The data layer automatically creates a readily available instance of the `AdobeDataLayer` object via the `window.adobeDataLayer` variable, but in some cases, it might be useful to create another new instance of the data layer.
 
-### Separate Data Layer
+### Separate Data Layer (not yet supported)
 
 To create another data layer container, for example to guarantee that the data is separated and tracked separately, one can instanciate another data layer instance on any variable:
 
@@ -544,8 +544,9 @@ window.adobeDataLayer.push(function(dl) {
     var myOtherDataLayer = new AdobeDataLayer();
 });
 ```
+This feature is tracked at #44.
 
-### Reset Data Layer
+### Reset Data Layer (not yet supported)
 
 In a web application like a single page application (SPA), it might be desired to reset the data layer each time the visitor gets routed to a different URL that is handled by the application. This allows the new URL to reaload the data layer as if it were a different page load, and to avoid that the data layer grows indefinitely.
 
@@ -555,5 +556,6 @@ window.addEventListener("popstate", function (event) {
     // Register again your event listeners here.
 });
 ```
+This feature is tracked at #45.
 
 ***
