@@ -486,7 +486,7 @@ window.adobeDataLayer.push({
 });
 ```
 
-This would also case the previously registered event to be called and to log this change.
+This would also cause the previously registered event to be called and to log this change.
 
 ```javascript
 {
