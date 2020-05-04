@@ -138,7 +138,7 @@ The data layer `push()` method is the only API method that can be used before th
 Two kinds of JavaScript objects can be passed to the `push()` method:
 * `Object`: Allowa passing data or events that are to be added to the data layer.
 * `Function`: Allows passing callbacks that the data layer calls immediately, or as soon as it has initialized. When processed, the data layer will remove these items from the queue.
-* Any other object type will throw a JavaScript error once the data layer processes them, and will be removed from the array queue.
+* Any other object type will trigger an error message in the console once the data layer processes them, and it will be removed from the array queue.
 
 Note that once processed by the data layer, only the `Object` items will be left in the `adobeDataLayer` array to easily replay what happened. All other kinds of items will be removed to keep the queue clean and lean.
 
