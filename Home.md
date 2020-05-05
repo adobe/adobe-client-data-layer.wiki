@@ -453,7 +453,11 @@ var myHandler = function(event) {
     console.log(event);
 };
 window.adobeDataLayer.push(function(dl) {
-    dl.addEventListener("adobeDataLayer:change", myHandler, {"path": "component.accordion-1"});
+    dl.addEventListener(
+        "adobeDataLayer:change", 
+        myHandler, 
+        {"path": "component.accordion-1"}
+    );
 });
 
 ```
