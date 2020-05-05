@@ -304,11 +304,12 @@ For convenience, the callback function gets a reference to the data layer as par
 
 ```javascript
 window.adobeDataLayer = window.adobeDataLayer || [];
+var callback = function(event) {
+    console.log(event);
+};
 window.adobeDataLayer.push(function(dl) {
     dl.getState();
-    dl.addEventListener("click", function(event) {
-        console.log(event);
-    });
+    dl.addEventListener("click", callback);
 });
 ```
 
@@ -416,11 +417,13 @@ Example to define a callback function that is called for the specified `"click"`
 
 ```javascript
 window.adobeDataLayer = window.adobeDataLayer || [];
+var callback = function(event) {
+    console.log(event);
+};
 window.adobeDataLayer.push(function(dl) {
-    dl.addEventListener("click", function(event) {
-        console.log(event);
-    });
+    dl.addEventListener("click", callback);
 });
+
 ```
 
 One particularity about data layer event listeners is that they also get called for previously triggered events. This allows to avoid racing conditions for events that might have been fired before other scripts could register their listeners. Therefore, the above script will still catch the click event that happened earlier and log the following:
@@ -444,13 +447,13 @@ Example to get all data changes for a specific object of the data layer, thanks 
 
 ```javascript
 window.adobeDataLayer = window.adobeDataLayer || [];
+var callback = function(event) {
+    console.log(event);
+};
 window.adobeDataLayer.push(function(dl) {
-    dl.addEventListener("adobeDataLayer:change", function(event) {
-        console.log(event);
-    }, {
-        "path": "component.accordion-1"
-    });
+    dl.addEventListener("adobeDataLayer:change", callback, {"path": "component.accordion-1"});
 });
+
 ```
 
 Which will log the initial appending of that component to the data layer, and the subsequent event modifying it:
