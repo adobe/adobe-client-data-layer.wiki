@@ -248,15 +248,33 @@ Note:
 
 Deleting a data layer entry can be done by pushing a `null` or `undefined` value to that key of the data layer.
 
-Example to delete the previously added `component.map-1` entry:
+Example to delete the previously added `component.map-1` entry and one of the `shownItems`:
 
 ```javascript
 window.adobeDataLayer = window.adobeDataLayer || [];
 window.adobeDataLayer.push({
     "component": {
-        "map-1": null
+        "map-1": null,
+        "accordion-1": {
+            "shownItems": [
+                undefined,
+                "component.accordion-1-item-2"
+            ]
+        }
     }
 });
+```
+The new state will look as follows:
+```javascript
+{
+    "component": {
+        "accordion-1": {
+            "shownItems": [
+                "component.accordion-1-item-2"
+            ]
+        }
+    }
+}
 ```
 
 #### Pushing an Object to Update an Existing Array
