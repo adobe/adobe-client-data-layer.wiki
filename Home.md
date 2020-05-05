@@ -426,6 +426,7 @@ window.adobeDataLayer.push(function(dl) {
 });
 
 ```
+Note: you should pass a reference to a function as the `listener` argument. To remove the listener you just pass the same reference to the `removeEventListener` method. If you pass an anonymous function, you won't be able to unregister it: this behavior is similar to the unregistering of a DOM event listener (`EventTarget.removeEventListener()`).
 
 One particularity about data layer event listeners is that they also get called for previously triggered events. This allows to avoid racing conditions for events that might have been fired before other scripts could register their listeners. Therefore, the above script will still catch the click event that happened earlier and log the following:
 
