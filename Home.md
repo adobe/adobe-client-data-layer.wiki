@@ -110,11 +110,12 @@ It is important to note that when the data layer is loaded asynchronously, only 
 
 ```javascript
 window.adobeDataLayer = window.adobeDataLayer || [];
+var myHandler = function(event) {
+    console.log(event);
+};
 window.adobeDataLayer.push(function(dl) {
     dl.getState();
-    dl.addEventListener("click", function(event) {
-        console.log(event);
-    });
+    dl.addEventListener("click", myHandler);
 });
 ```
 
@@ -304,12 +305,12 @@ For convenience, the callback function gets a reference to the data layer as par
 
 ```javascript
 window.adobeDataLayer = window.adobeDataLayer || [];
-var callback = function(event) {
+var myHandler = function(event) {
     console.log(event);
 };
 window.adobeDataLayer.push(function(dl) {
     dl.getState();
-    dl.addEventListener("click", callback);
+    dl.addEventListener("click", myHandler);
 });
 ```
 
@@ -417,11 +418,11 @@ Example to define a callback function that is called for the specified `"click"`
 
 ```javascript
 window.adobeDataLayer = window.adobeDataLayer || [];
-var callback = function(event) {
+var myHandler = function(event) {
     console.log(event);
 };
 window.adobeDataLayer.push(function(dl) {
-    dl.addEventListener("click", callback);
+    dl.addEventListener("click", myHandler);
 });
 
 ```
@@ -447,11 +448,11 @@ Example to get all data changes for a specific object of the data layer, thanks 
 
 ```javascript
 window.adobeDataLayer = window.adobeDataLayer || [];
-var callback = function(event) {
+var myHandler = function(event) {
     console.log(event);
 };
 window.adobeDataLayer.push(function(dl) {
-    dl.addEventListener("adobeDataLayer:change", callback, {"path": "component.accordion-1"});
+    dl.addEventListener("adobeDataLayer:change", myHandler, {"path": "component.accordion-1"});
 });
 
 ```
@@ -549,7 +550,7 @@ Example to unregister a specific listener for the `click` event:
 ```javascript
 window.adobeDataLayer = window.adobeDataLayer || [];
 window.adobeDataLayer.push(function(dl) {
-    dl.removeEventListener("click", myHandlerFunction);
+    dl.removeEventListener("click", myHandler);
 });
 ```
 
