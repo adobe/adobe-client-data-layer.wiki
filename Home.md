@@ -521,8 +521,7 @@ This would also cause the previously registered event to be called and to log th
 }
 ```
 
-**Todo:**
-Define if the callback also gets triggered when a parent object gets deleted.
+Note: the callback gets also triggered when an ancestor object gets deleted.
 
 ***
 
