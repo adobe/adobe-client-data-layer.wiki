@@ -110,12 +110,8 @@ It is important to note that when the data layer is loaded asynchronously, only 
 
 ```javascript
 window.adobeDataLayer = window.adobeDataLayer || [];
-var myHandler = function(event) {
-    console.log(event);
-};
 window.adobeDataLayer.push(function(dl) {
     dl.getState();
-    dl.addEventListener("click", myHandler);
 });
 ```
 
