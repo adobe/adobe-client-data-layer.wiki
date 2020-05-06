@@ -521,7 +521,7 @@ This would also cause the previously registered event to be called and to log th
 }
 ```
 
-Note: the callback gets also triggered when an ancestor object gets deleted. See the [example](https://github.com/adobe/adobe-client-data-layer/issues/74).
+Note: the callback gets also triggered when an ancestor object gets deleted. See an [example](https://github.com/adobe/adobe-client-data-layer/issues/74).
 
 ***
 
