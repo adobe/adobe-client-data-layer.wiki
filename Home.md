@@ -104,7 +104,7 @@ The following methods are available on the data layer object:
 * [`addEventListener()`](#addeventlistener): Sets up a function that will be called whenever the specified event is triggered.
 * [`removeEventListener()`](#removeeventlistener): Removes an event listener previously registered with `addEventListener()`.
 
-It is also possible to use all other methods of the native JavaScript `Array` object. However, no other method than `push()` must be used to modifiy the data layer array. Once initialized, the data layer will throw a JavaScript error when calling any of the following methods: `copyWithin()`, `fill()`, `pop()`, `reverse()`, `shift()`, `sort()`, `splice()`, or `unshift()`.
+Native JavaScript array methods that modify an array (e.g. `copyWithin()`, `fill()`, `pop()`, `reverse()`, `shift()`, `sort()`, `splice(),` or `unshift()`) should not be used to modifiy the data layer array as it might lead to inconstistent behaviors of the data layer.
 
 It is important to note that when the data layer is loaded asynchronously, only the `push()` method can be relied on to exist. For this reason, the API methods that are specific to the data layer, like `getState()`, `addEventListener()` and `removeEventListener()` should only be accessed through a callback that ensures the data layer has properly initialized:
 
