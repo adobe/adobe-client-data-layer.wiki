@@ -390,28 +390,33 @@ JSDoc:
 /**
  * Event listener callback.
  *
- * @callback eventListenerCallback A function that is called when the event of the specified type occurs.
+ * @callback eventListenerCallback A function that is called when the event of the
+ *     specified type occurs.
  * @this {DataLayer}
- * @param {Object} event The event object pushed to the data layer that triggered the callback.
- * @param {Object} [beforeState] The state before the change caused by the event. Available only when the event
- * object has data that modify the state. If a path filter option has been provided when registering the event,
- * the object will only contain the data at the defined path.
- * @param {Object} [afterState] The state after the change caused by the event. Available only when the event
- * object has data that modify the state. If a path filter option has been provided when registering the event,
- * the object will only contain the data at the defined path.
+ * @param {Object} event The event object pushed to the data layer that triggered
+ *     the callback.
+ * @param {Object} [beforeState] The state before the change caused by the event.
+ *     Available only when the event object has data that modify the state.
+ *     If a path filter option has been provided when registering the event, the
+ *     object will only contain the data at the defined path.
+ * @param {Object} [afterState] The state after the change caused by the event.
+ *     Available only when the event object has data that modify the state.
+ *     If a path filter option has been provided when registering the event, the
+ *     object will only contain the data at the defined path.
  */
 
 /**
  * Sets up a function that will be called whenever the specified event is triggered.
  *
- * @param {String} type A case-sensitive string representing the event type to listen for.
- * @param {eventListenerCallback} callback A function that is called when the event of the specified type occurs.
+ * @param {String} type A string representing the event type to listen for.
+ * @param {eventListenerCallback} callback A function that is called when the event
+ *     of the specified type occurs.
  * @param {Object} [options] Optional characteristics of the event listener.
- * @param {String} [options.path] The path in the state object to filter the listening to.
- * @param {('past'|'future'|'all')} [options.scope] The timing to filter the listening to:
+ * @param {String} [options.path] Filters events by state object path.
+ * @param {('past'|'future'|'all')} [options.scope] Filters events by timing:
  *      - {String} past The listener is triggered for past events only.
  *      - {String} future The listener is triggered for future events only.
- *      - {String} all The listener is triggered for both past and future events (default value).
+ *      - {String} all The listener is triggered for past & future events (default).
  */
 adobeDataLayer.addEventListener(type, listener, options);
 ```
