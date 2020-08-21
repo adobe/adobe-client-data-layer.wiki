@@ -133,7 +133,7 @@ adobeDataLayer.push(var_args)
 The data layer `push()` method is the only API method that can be used before the data layer script finished loading. For this reason, it is the central method to interact with the data layer. This method is the standard JavaScript [`Array.prototype.push()`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/push) method, but when loaded, the data layer will then augment it so that it can process everything that gets pushed to the array without delay.
 
 Two kinds of JavaScript objects can be passed to the `push()` method:
-* `Object`: Allowa passing data or events that are to be added to the data layer.
+* `Object`: Allows passing data or events that are to be added to the data layer.
 * `Function`: Allows passing callbacks that the data layer calls immediately, or as soon as it has initialized. When processed, the data layer will remove these items from the queue.
 * Any other object type will trigger an error message in the console once the data layer processes them, and it will be removed from the array queue.
 
