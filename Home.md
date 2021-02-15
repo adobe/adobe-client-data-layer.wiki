@@ -254,7 +254,39 @@ window.adobeDataLayer.push({
         "map-1": null,
         "accordion-1": {
             "shownItems": [
-                undefined,
+                "component.accordion-1-item-1",
+                undefined
+            ]
+        }
+    }
+});
+```
+The new state will look as follows:
+```javascript
+{
+    "component": {
+        "accordion-1": {
+            "shownItems": [
+                "component.accordion-1-item-1"
+            ]
+        }
+    }
+}
+```
+
+#### Pushing an Object to Update an Existing Array
+
+One important detail to clarify is what happens when pushing data to an already existing array: it will overwrite the data of the inner array.
+
+In the example of the `component.accordion-1.showItems` property that is an array that contains one item. If we want to modify it to contain a second item, one could push the following into the data layer:
+
+```javascript
+window.adobeDataLayer = window.adobeDataLayer || [];
+window.adobeDataLayer.push({
+    "component": {
+        "accordion-1": {
+            "shownItems": [
+                "component.accordion-1-item-1",
                 "component.accordion-1-item-2"
             ]
         }
@@ -267,30 +299,12 @@ The new state will look as follows:
     "component": {
         "accordion-1": {
             "shownItems": [
+                "component.accordion-1-item-1",
                 "component.accordion-1-item-2"
             ]
         }
     }
 }
-```
-
-#### Pushing an Object to Update an Existing Array
-
-One important detail to clarify is what happens when pushing data to an already existing array: it will append the data to the inner array.
-
-In the example of the `component.accordion-1.showItems` property that is an array that contains two items. If we want to modify it to contain the third item, one could push the following into the data layer:
-
-```javascript
-window.adobeDataLayer = window.adobeDataLayer || [];
-window.adobeDataLayer.push({
-    "component": {
-        "accordion-1": {
-            "shownItems": [
-                "component.accordion-1-item-3"
-            ]
-        }
-    }
-});
 ```
 
 #### Pushing a Function
