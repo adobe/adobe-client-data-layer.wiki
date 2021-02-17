@@ -409,14 +409,6 @@ JSDoc:
  * @this {DataLayer}
  * @param {Object} event The event object pushed to the data layer that triggered
  *     the callback.
- * @param {Object} [beforeState] The state before the change caused by the event.
- *     Available only when the event object has data that modify the state.
- *     If a path filter option has been provided when registering the event, the
- *     object will only contain the data at the defined path.
- * @param {Object} [afterState] The state after the change caused by the event.
- *     Available only when the event object has data that modify the state.
- *     If a path filter option has been provided when registering the event, the
- *     object will only contain the data at the defined path.
  */
 
 /**
